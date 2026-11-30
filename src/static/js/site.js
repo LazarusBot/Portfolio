@@ -1149,3 +1149,20 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
   dock.append(sound, menu);
 })();
 
+
+/* Garage : une ligne du Backlog avec une note ouvre sa petite feuille (les améliorations) au lieu d'aller à la page ;
+   on la ferme par « Close », Échap ou un clic à côté. Le focus revient au titre. */
+(() => {
+  document.querySelectorAll('[data-note]').forEach(link => {
+    const dlg = document.getElementById(link.dataset.note);
+    if (!dlg || !dlg.showModal) return;
+    link.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // ⌘-clic : la page, dans un nouvel onglet
+      e.preventDefault();
+      dlg.showModal();
+    });
+    dlg.querySelector('[data-note-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => link.focus({ preventScroll: true }));
+  });
+})();
