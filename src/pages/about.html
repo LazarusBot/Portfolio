@@ -12,6 +12,12 @@
       <div class="about__prose">
         <p>I design and build products, from the first sketch to the shipped code. Based in Toulouse, moving to Paris.</p>
       </div>
+      <!-- En direct : l'écran Figma diffusé sur Twitch (bosoveille). Caché tant que la chaîne n'est pas en direct ; site.js charge le lecteur
+           de Twitch après la page et ne montre ce bloc que quand Twitch dit que le direct a commencé -->
+      <section class="live" data-live="bosoveille" aria-label="Live screen" aria-hidden="true">
+        <p class="live__label"><span class="live__dot"></span>Live in Figma<a class="live__link" href="https://www.twitch.tv/bosoveille" target="_blank" rel="noopener">twitch.tv/bosoveille ↗</a></p>
+        <div class="live__screen"><div class="live__player"></div></div>
+      </section>
 
       <h2 class="garage__month">Experience</h2>
       <!-- Chaque poste : l'entreprise, le rôle en gris, les années ; une ligne de périmètre dessous (tirée du CV) -->

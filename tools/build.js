@@ -244,33 +244,10 @@ function projectOrder() {
 function garage() {
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const day = d => (d && d.length > 7 ? `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]}` : '');
-  // La feuille d'une entrée : le projet et la date, le titre, une phrase, puis les améliorations en lignes (le libellé à gauche),
-  // et en pied le nombre de commits (et un lien vers la page, seulement si la note en donne un : « link »)
-  const notes = [];
-  // Les images d'une note : une rangée de petites figures, chacune avec sa légende ; « cls » ajoute une classe (une animation, par exemple)
-  const figs = (list, cls = '') => `<span class="note__figs${cls ? ` ${cls}` : ''}">${list.map(f => `<span class="note__fig${f.cls ? ` ${f.cls}` : ''}"><img src="${f.src}" alt="${esc(f.alt || f.caption || '')}" loading="lazy">${f.caption ? `<small>${esc(f.caption)}</small>` : ''}</span>`).join('')}</span>`;
-  const note = (e, id, href) => { const n = e.note; return `
-    <dialog class="note" id="${id}" aria-labelledby="${id}-t">
-      <article class="note__paper">
-        <p class="note__meta">${esc(n.project || 'Podz')} · ${day(e.date)} ${e.date.slice(0, 4)}</p>
-        <button class="note__close" type="button" aria-label="Close" data-note-close>Close</button>
-        <h3 class="note__title" id="${id}-t">${esc(e.title)}</h3>
-        ${n.intro ? `<p class="note__intro">${esc(n.intro)}</p>` : ''}
-        ${n.figures ? figs(n.figures, 'note__hero') : ''}
-        <dl class="note__rows">${n.items.map(([k, v, f]) => `
-          <div><dt>${esc(k)}</dt><dd>${esc(v)}${f ? figs(f) : ''}</dd></div>`).join('')}
-        </dl>
-        <p class="note__foot"><span class="note__commits">${esc(n.commits || '')}</span>${href && n.link ? `<a href="${href}">${esc(n.link)} →</a>` : ''}</p>
-      </article>
-    </dialog>`; };
   const row = (e, card) => {
     // Le titre mène à la page du travail (le projet, ou la page modifiée) ; sans page, il reste du texte
     const href = e.href || (card ? `${e.slug}.html` : '');
-    // Une entrée avec une note (« note ») ouvre une petite feuille au clic, la liste des améliorations (voir notes, site.js) ;
-    // sans JavaScript, le lien mène toujours à la page
-    const noteId = e.note ? `note-${e.date}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}` : '';
-    if (e.note) notes.push(note(e, noteId, href));
-    const title = href ? `<a class="garage__title" href="${href}"${noteId ? ` data-note="${noteId}" aria-haspopup="dialog"` : ''}>${esc(e.title)}</a>` : `<span class="garage__title">${esc(e.title)}</span>`;
+    const title = href ? `<a class="garage__title" href="${href}">${esc(e.title)}</a>` : `<span class="garage__title">${esc(e.title)}</span>`;
     // L'image n'est pas dans la liste : au survol de la ligne, elle apparaît à droite de la liste (voir site.js).
     // Pour un projet : sa couverture tout de suite, puis son animation (GIF, WebP ou vidéo) dès qu'elle est chargée.
     const peek = card ? e.media || card.cover : e.media || '';   // une entrée peut remplacer la couverture de sa carte (media)
@@ -303,7 +280,7 @@ function garage() {
   // Le produit d'abord (Projects), puis ce qui change (Backlog), et le travail de marque en dernier (Brand work)
   const projects = garageProjects();
   const product = projects.filter(e => e.tag !== 'Brand'), brand = projects.filter(e => e.tag === 'Brand');
-  return `<main class="garage">${section('Projects', product.map(e => row(e, e.card)), true)}${section('Backlog', rows)}${more}${section('Brand work', brand.map(e => row(e, e.card)), true)}${notes.join('')}
+  return `<main class="garage">${section('Projects', product.map(e => row(e, e.card)), true)}${section('Backlog', rows)}${more}${section('Brand work', brand.map(e => row(e, e.card)), true)}
     </main>`;
 }
 const TITLES = { podz: 'Podz', microinteractions: 'Micro-interactions', xchange: 'XChange' };

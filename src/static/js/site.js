@@ -1150,19 +1150,28 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
 })();
 
 
-/* Garage : une ligne du Backlog avec une note ouvre sa petite feuille (les améliorations) au lieu d'aller à la page ;
-   on la ferme par « Close », Échap ou un clic à côté. Le focus revient au titre. */
+/* About : l'écran en direct (Twitch). Le lecteur est chargé après la page, en muet ; le bloc reste replié et invisible
+   tant que la chaîne n'est pas en direct, puis s'ouvre quand Twitch annonce le direct et se referme à la fin. */
 (() => {
-  document.querySelectorAll('[data-note]').forEach(link => {
-    const dlg = document.getElementById(link.dataset.note);
-    if (!dlg || !dlg.showModal) return;
-    link.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // ⌘-clic : la page, dans un nouvel onglet
-      e.preventDefault();
-      dlg.showModal();
-    });
-    dlg.querySelector('[data-note-close]')?.addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => link.focus({ preventScroll: true }));
-  });
+  const box = document.querySelector('[data-live]');
+  if (!box) return;
+  const start = () => {
+    const s = document.createElement('script');
+    s.src = 'https://player.twitch.tv/js/embed/v1.js';
+    s.async = true;
+    s.onload = () => {
+      const T = window.Twitch;
+      if (!T || !T.Player) return;
+      const player = new T.Player(box.querySelector('.live__player'), {
+        channel: box.dataset.live, parent: [location.hostname], width: '100%', height: '100%', muted: true, autoplay: true, controls: false
+      });
+      const set = on => { box.classList.toggle('is-live', on); box.setAttribute('aria-hidden', on ? 'false' : 'true'); };
+      player.addEventListener(T.Player.ONLINE, () => set(true));
+      player.addEventListener(T.Player.PLAYING, () => set(true));
+      player.addEventListener(T.Player.OFFLINE, () => set(false));
+      player.addEventListener(T.Player.ENDED, () => set(false));
+    };
+    document.head.append(s);
+  };
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 })();

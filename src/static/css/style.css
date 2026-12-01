@@ -1727,56 +1727,17 @@ a.garage__title { text-decoration: none; }
   .dock .sound-toggle, .dock .side__menu { position: static; inset: auto; }
 }
 
-/* Garage : la note d'une entrée du Backlog, une feuille de carnet posée de travers sur la page, tenue par un morceau de scotch :
-   papier crème avec un léger grain, lignes bleues très pâles, une marge rouge, et des petites figures (dessins, écrans, humeurs animées) */
-.note { width: min(520px, calc(100% - 32px)); max-width: none; max-height: min(86vh, 800px); margin: auto; padding: 0; border: 0; background: none; overflow: visible; color: #1a1a1a; }
-.note::backdrop { background: rgba(248, 247, 243, .86); }
-.note[open] { animation: note-in .32s cubic-bezier(.2, .8, .2, 1); }
-@keyframes note-in { from { opacity: 0; transform: translateY(14px) rotate(1.5deg); } }
-.note__paper { position: relative; max-height: inherit; overflow: auto; overscroll-behavior: contain; padding: 40px 32px 28px 56px; rotate: -.6deg; border-radius: 2px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(90deg, transparent 39px, rgba(226, 98, 86, .35) 39px 40px, transparent 40px),
-    repeating-linear-gradient(transparent 0 21px, rgba(120, 150, 200, .16) 21px 22px) 0 18px / 100% 22px local,
-    #FBF8F1;
-  box-shadow: 0 1px 1px rgba(60, 45, 20, .08), 0 6px 14px -6px rgba(60, 45, 20, .16), 0 28px 50px -30px rgba(60, 45, 20, .35);
-  font-size: 15px; line-height: 22px; }
-.note::before { content: ""; position: absolute; z-index: 2; top: -14px; left: 50%; width: 120px; height: 34px; margin-left: -60px; rotate: 3deg; pointer-events: none;
-  background: url(../assets/img/GasUrw62qQ3agacmI0eathqT1EY.png) center / cover; opacity: .85; }
-.note__meta { color: #8b867a; font-size: 13px; }
-.note__close { position: absolute; top: 40px; right: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: #8b867a; cursor: pointer; }
-.note__close:hover { color: #000; }
-.note__title { margin: 22px 0 0; font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; }
-.note__intro { margin-top: 8px; color: #6f6a5f; }
-.note__rows { display: flex; flex-direction: column; gap: 18px; margin: 26px 0 0; }
-.note__rows > div { display: grid; grid-template-columns: 104px 1fr; gap: 16px; }
-.note__rows dt { color: #8b867a; }
-.note__rows dd { margin: 0; }
-.note__foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 30px; padding-top: 14px; border-top: 1px dashed #d9d3c6; color: #8b867a; font-size: 13px; }
-.note__commits { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-.note__foot a { flex: none; color: #000; text-decoration: none; }
-.note__foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-/* Les figures : posées sur la feuille comme des croquis, chacune avec sa légende */
-.note__figs { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
-.note__fig { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.note__fig img { display: block; width: 56px; height: auto; overflow: visible; transform-origin: 50% 100%; }
-.note__fig small { font-size: 12px; line-height: 16px; color: #8b867a; }
-.note__fig.is-phone img { width: 96px; border-radius: 18px; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .45); }
-.note__hero { justify-content: center; margin: 28px 0 4px; padding: 26px 0 18px; background: rgba(255, 255, 255, .55); border: 1px solid #ece6d8; border-radius: 2px; rotate: 1deg; }
-.note__hero .note__fig { align-items: center; }
-.note__hero img { width: 120px; }
-.note__fig.is-sway img { animation: note-sway 1.6s ease-in-out infinite alternate; }
-.note__fig.is-hop img { animation: note-hop 2s ease-in-out infinite; }
-.note__fig.is-shake img { animation: note-shake 3.2s ease-in-out infinite; }
-.note__fig.is-breathe img { animation: note-breathe 3.2s ease-in-out infinite alternate; }
-@keyframes note-sway { from { rotate: -5deg; } to { rotate: 5deg; } }
-@keyframes note-hop { 0%, 12% { transform: none; } 22% { transform: scale(1.08, .88); } 38% { transform: translateY(-20%) scale(.94, 1.08); } 54% { transform: scale(1.1, .86); } 66% { transform: scale(.98, 1.02); } 76%, 100% { transform: none; } }
-@keyframes note-shake { 0% { transform: none; } 8% { transform: rotate(-8deg); } 16% { transform: rotate(7deg); } 24% { transform: rotate(-5deg); } 32% { transform: rotate(3deg); } 42%, 85% { transform: translateY(3%) scaleY(.95); } 100% { transform: none; } }
-@keyframes note-breathe { from { transform: scale(1); } to { transform: scale(1.05); } }
-@media (max-width: 480px) {
-  .note__paper { padding: 34px 18px 20px 34px; rotate: 0deg; background-position: 0 0, -16px 0, 0 12px, 0 0; }
-  .note__close { top: 34px; right: 18px; }
-  .note__rows > div { grid-template-columns: 1fr; gap: 0; }
-  .note__foot { flex-direction: column; gap: 6px; }
-}
-@media (prefers-reduced-motion: reduce) { .note[open], .note__fig img { animation: none !important; } }
+/* About : l'écran en direct, sous « Now ». Replié et invisible hors direct (le lecteur se charge quand même, à 0 de haut) ;
+   en direct : une petite étiquette rouge, puis l'écran en 16:9, net, un filet fin, pas d'ombre */
+.live { height: 0; overflow: hidden; opacity: 0; transition: opacity .3s; }
+.live.is-live { height: auto; overflow: visible; opacity: 1; margin-top: 24px; }
+.live__label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #000; }
+.live__dot { width: 7px; height: 7px; border-radius: 50%; background: #FF3B30; animation: live-dot 1.6s ease-in-out infinite; }
+@keyframes live-dot { 50% { opacity: .35; } }
+.live__link { margin-left: auto; color: var(--soft); text-decoration: none; }
+.live__link:hover { color: #000; }
+.live__screen { position: relative; width: 100%; max-width: 420px; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+.live:not(.is-live) .live__screen { width: 420px; }   /* hors direct, le lecteur garde une taille pour se charger */
+.live__player, .live__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 640px) { .live__screen { max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .live__dot { animation: none; } }
