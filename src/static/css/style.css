@@ -1727,8 +1727,8 @@ a.garage__title { text-decoration: none; }
   .dock .sound-toggle, .dock .side__menu { position: static; inset: auto; }
 }
 
-/* About : l'écran en direct, sous « Now », le lien au-dessus. Hors direct, l'écran reste, couvert d'un panneau dépoli ;
-   en direct, il devient net. 16:9, coins bien arrondis, un filet fin, pas d'ombre */
+/* About : l'écran en direct, sous « Now », le lien au-dessus. Hors direct, l'écran montre le canevas Figma (voir plus bas) ;
+   en direct, le flux. 16:9, coins de 18 px, un filet fin, pas d'ombre ; la pastille « Offline » a le même filet que l'écran */
 .live { margin-top: 24px; }
 .live__label { margin-bottom: 10px; }
 .live__link { color: var(--soft); text-decoration: none; }
@@ -1740,7 +1740,7 @@ a.garage__title { text-decoration: none; }
 .live__off { position: absolute; inset: -1px; z-index: 1; overflow: hidden; container-type: size; background: #fff; pointer-events: none; transition: opacity .6s; }
 .live__canvas { position: absolute; left: 0; top: 0; width: 150%; max-width: none; height: auto; opacity: .9; will-change: transform; }
 /* « Offline » : une pastille posée à 8 px des bords de l’écran (9 dans le panneau, qui déborde de 1 px) ; rayons concentriques avec l'écran (18 − 8 = 10), d'où 20 px de haut */
-.live__tag { position: absolute; z-index: 1; left: 9px; top: 9px; height: 20px; padding: 0 9px; border-radius: 10px; background: rgba(255, 255, 255, .94); font-size: 11px; line-height: 20px; color: #8a8a8a; }
+.live__tag { position: absolute; z-index: 1; left: 9px; top: 9px; height: 20px; padding: 0 9px; border-radius: 10px; background: rgba(255, 255, 255, .94); box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); font-size: 11px; line-height: 20px; color: #8a8a8a; }
 .live__cursor { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 2px; translate: 62cqw 58cqh; will-change: translate; }
 .live__cursor svg { flex: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .15)); }
 .live__cursor b { margin-top: 12px; padding: 2px 6px; border-radius: 4px; background: #000; color: #fff; font-size: 11px; line-height: 14px; font-weight: 500; }
