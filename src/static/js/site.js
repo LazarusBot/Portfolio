@@ -1150,8 +1150,8 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
 })();
 
 
-/* About : l'écran en direct (Twitch). Le lecteur est chargé après la page, en muet ; le bloc reste replié et invisible
-   tant que la chaîne n'est pas en direct, puis s'ouvre quand Twitch annonce le direct et se referme à la fin. */
+/* About : l'écran en direct (Twitch). Le lecteur est chargé après la page, en muet ; l'écran reste dépoli
+   tant que la chaîne n'est pas en direct, et devient net quand Twitch annonce le direct (dépoli de nouveau à la fin). */
 (() => {
   const box = document.querySelector('[data-live]');
   if (!box) return;
@@ -1165,7 +1165,7 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
       const player = new T.Player(box.querySelector('.live__player'), {
         channel: box.dataset.live, parent: [location.hostname], width: '100%', height: '100%', muted: true, autoplay: true, controls: false
       });
-      const set = on => { box.classList.toggle('is-live', on); box.setAttribute('aria-hidden', on ? 'false' : 'true'); };
+      const set = on => box.classList.toggle('is-live', on);
       player.addEventListener(T.Player.ONLINE, () => set(true));
       player.addEventListener(T.Player.PLAYING, () => set(true));
       player.addEventListener(T.Player.OFFLINE, () => set(false));
@@ -1174,4 +1174,66 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
     document.head.append(s);
   };
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+})();
+
+/* About : le canevas hors direct, comme un écran partagé. Le curseur « Maxence » se déplace dans le fichier comme une vraie main
+   (un point au hasard, une légère courbe, il accélère puis freine, parfois un petit dépassement, des pauses variées, de petits gestes),
+   et la caméra le suit avec un peu de retard, sans jamais sortir du fichier. Arrêté hors écran, pendant le direct
+   et avec « Réduire les animations » (le canevas reste alors immobile). */
+(() => {
+  const cur = document.querySelector('.live__cursor'), area = document.querySelector('.live__off'), img = document.querySelector('.live__canvas'), box = document.querySelector('[data-live]');
+  if (!cur || !area || !img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let vw = 0, vh = 0, W = 0, H = 0;            // la fenêtre (l'écran) et le fichier entier (l'image, 1,5 fois plus large)
+  let x = 0, y = 0, camX = 0, camY = 0;        // le curseur et la caméra, en coordonnées du fichier
+  let visible = false, timer = 0, raf = 0, last = 0, moving = null;
+  const size = () => { const r = area.getBoundingClientRect(); vw = r.width; vh = r.height; W = vw * 1.5; H = W * 1152 / 2000; };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const camGoal = () => [clamp(x - vw * .5, 0, W - vw), clamp(y - vh * .55, 0, H - vh)];
+  const draw = () => {
+    img.style.transform = `translate(${-camX}px, ${-camY}px)`;
+    cur.style.translate = `${x - camX}px ${y - camY}px`;
+  };
+  const start = () => { size(); x = W * .45; y = H * .45; [camX, camY] = camGoal(); draw(); };
+  // Un trajet : courbe de Bézier entre le point de départ et la cible, avec accélération puis freinage
+  const move = (tx, ty, done) => {
+    const x0 = x, y0 = y, dx = tx - x0, dy = ty - y0, d = Math.hypot(dx, dy) || 1;
+    const bend = rnd(-.25, .25) * d;
+    const cx = x0 + dx / 2 - dy / d * bend, cy = y0 + dy / 2 + dx / d * bend;
+    const over = d > 60 && Math.random() < .5 ? rnd(.02, .05) : 0;
+    moving = { x0, y0, cx, cy, tx, ty, over, t0: performance.now(), dur: 260 + d * rnd(2.2, 3.6), done };
+  };
+  const ease = (t, over) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) + over * Math.sin(Math.PI * t) ** 2 * t;
+  const frame = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    if (moving) {
+      const m = moving, t = Math.min(1, (now - m.t0) / m.dur), e = ease(t, m.over), u = 1 - e;
+      x = u * u * m.x0 + 2 * u * e * m.cx + e * e * m.tx + rnd(-.25, .25);
+      y = u * u * m.y0 + 2 * u * e * m.cy + e * e * m.ty + rnd(-.25, .25);
+      if (t >= 1) { x = m.tx; y = m.ty; moving = null; m.done(); }
+    }
+    // La caméra rattrape doucement le curseur (un amorti qui ne dépend pas de la vitesse de l'écran)
+    const [gx, gy] = camGoal(), k = 1 - Math.exp(-dt / 420);
+    camX += (gx - camX) * k; camY += (gy - camY) * k;
+    draw();
+    if (visible) raf = requestAnimationFrame(frame);
+  };
+  const next = () => {
+    if (!visible) return;
+    if (box && box.classList.contains('is-live')) { timer = setTimeout(next, 3000); return; }   // en direct : il attend, et reprend après
+    if (Math.random() < .35) {
+      move(clamp(x + rnd(-14, 14), 20, W - 90), clamp(y + rnd(-10, 10), 20, H - 50), () => { timer = setTimeout(next, rnd(400, 1600)); });
+    } else {
+      // Un vrai déplacement : vers un autre endroit du fichier, en général pas trop loin (moins d'un écran)
+      const tx = clamp(x + rnd(-.9, .9) * vw, W * .06, W - 90), ty = clamp(y + rnd(-.8, .8) * vh, H * .1, H - 50);   // de la place pour l'étiquette du nom
+      move(tx, ty, () => { timer = setTimeout(next, rnd(900, 3800)); });
+    }
+  };
+  start();
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    clearTimeout(timer); cancelAnimationFrame(raf); last = 0;
+    if (visible) { raf = requestAnimationFrame(frame); if (!moving) timer = setTimeout(next, rnd(600, 1500)); }
+  }).observe(area);
+  addEventListener('resize', start);
 })();

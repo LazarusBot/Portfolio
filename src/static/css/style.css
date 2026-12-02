@@ -1727,17 +1727,21 @@ a.garage__title { text-decoration: none; }
   .dock .sound-toggle, .dock .side__menu { position: static; inset: auto; }
 }
 
-/* About : l'écran en direct, sous « Now ». Replié et invisible hors direct (le lecteur se charge quand même, à 0 de haut) ;
-   en direct : une petite étiquette rouge, puis l'écran en 16:9, net, un filet fin, pas d'ombre */
-.live { height: 0; overflow: hidden; opacity: 0; transition: opacity .3s; }
-.live.is-live { height: auto; overflow: visible; opacity: 1; margin-top: 24px; }
-.live__label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #000; }
-.live__dot { width: 7px; height: 7px; border-radius: 50%; background: #FF3B30; animation: live-dot 1.6s ease-in-out infinite; }
-@keyframes live-dot { 50% { opacity: .35; } }
-.live__link { margin-left: auto; color: var(--soft); text-decoration: none; }
+/* About : l'écran en direct, sous « Now », le lien au-dessus. Hors direct, l'écran reste, couvert d'un panneau dépoli ;
+   en direct, il devient net. 16:9, coins bien arrondis, un filet fin, pas d'ombre */
+.live { margin-top: 24px; }
+.live__label { margin-bottom: 10px; }
+.live__link { color: var(--soft); text-decoration: none; }
 .live__link:hover { color: #000; }
-.live__screen { position: relative; width: 100%; max-width: 420px; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
-.live:not(.is-live) .live__screen { width: 420px; }   /* hors direct, le lecteur garde une taille pour se charger */
+.live__screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #e9e9e9; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); isolation: isolate; }
 .live__player, .live__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-@media (max-width: 640px) { .live__screen { max-width: none; } }
-@media (prefers-reduced-motion: reduce) { .live__dot { animation: none; } }
+/* Hors direct : un bout de canevas Figma (les explorations de Lenny, en mode contour) que la caméra parcourt en suivant le curseur (site.js),
+   avec mon curseur multijoueur « Maxence » dessus, que site.js déplace comme une vraie main (courbes, vitesses et pauses variées) ; une étiquette « Offline » comme un nom de cadre */
+.live__off { position: absolute; inset: -1px; z-index: 1; overflow: hidden; container-type: size; background: #fff; pointer-events: none; transition: opacity .6s; }
+.live__canvas { position: absolute; left: 0; top: 0; width: 150%; max-width: none; height: auto; opacity: .9; will-change: transform; }
+/* « Offline » : une pastille posée à 8 px des bords de l’écran (9 dans le panneau, qui déborde de 1 px) ; rayons concentriques avec l'écran (18 − 8 = 10), d'où 20 px de haut */
+.live__tag { position: absolute; z-index: 1; left: 9px; top: 9px; height: 20px; padding: 0 9px; border-radius: 10px; background: rgba(255, 255, 255, .94); font-size: 11px; line-height: 20px; color: #8a8a8a; }
+.live__cursor { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 2px; translate: 62cqw 58cqh; will-change: translate; }
+.live__cursor svg { flex: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .15)); }
+.live__cursor b { margin-top: 12px; padding: 2px 6px; border-radius: 4px; background: #000; color: #fff; font-size: 11px; line-height: 14px; font-weight: 500; }
+@media (max-width: 640px) { .live.is-live .live__off { opacity: 0; }

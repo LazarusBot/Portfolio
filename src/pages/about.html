@@ -12,11 +12,11 @@
       <div class="about__prose">
         <p>I design and build products, from the first sketch to the shipped code. Based in Toulouse, moving to Paris.</p>
       </div>
-      <!-- En direct : l'écran Figma diffusé sur Twitch (bosoveille). Caché tant que la chaîne n'est pas en direct ; site.js charge le lecteur
-           de Twitch après la page et ne montre ce bloc que quand Twitch dit que le direct a commencé -->
-      <section class="live" data-live="bosoveille" aria-label="Live screen" aria-hidden="true">
-        <p class="live__label"><span class="live__dot"></span>Live in Figma<a class="live__link" href="https://www.twitch.tv/bosoveille" target="_blank" rel="noopener">twitch.tv/bosoveille ↗</a></p>
-        <div class="live__screen"><div class="live__player"></div></div>
+      <!-- En direct : l'écran Figma diffusé sur Twitch (bosoveille), le lien au-dessus. Hors direct, l'écran reste là, couvert d'un vrai bout de canevas Figma (les explorations de Lenny, en mode contour), qui glisse doucement, avec mon curseur garé qui bouge de temps en temps ;
+           site.js charge le lecteur de Twitch après la page et le rend net quand Twitch dit que le direct a commencé -->
+      <section class="live" data-live="bosoveille" aria-label="Live screen">
+        <p class="live__label"><a class="live__link" href="https://www.twitch.tv/bosoveille" target="_blank" rel="noopener">twitch.tv/bosoveille ↗</a></p>
+        <div class="live__screen"><div class="live__player"></div><span class="live__off" aria-hidden="true"><img class="live__canvas" src="assets/about/live-canvas.webp" alt="" width="2000" height="1152" loading="lazy"><span class="live__tag">Offline</span><span class="live__cursor"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1.5 1.5v12l3.6-3.3h6.4z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Maxence</b></span></span></div>
       </section>
 
       <h2 class="garage__month">Experience</h2>
