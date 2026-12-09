@@ -146,7 +146,7 @@
     "title": "Roots",
     "text": "GitHub for design: push frames from Figma or Paper into repos and branches, from the terminal.",
     "short": "GitHub for design",
-    "motion": "assets/img/roots-splash.mp4",
+    "motion": "assets/img/roots-splash.gif",
     "media": "assets/img/roots-splash.jpg"
   },
   {
@@ -156,7 +156,7 @@
     "title": "XChange",
     "text": "Getting crews online at sea, for 200K+ users at Marlink. Designed and built from 2024 to 2026.",
     "short": "Crews online at sea, shipped to 200K+ users",
-    "motion": "assets/xchange/link-hover.mp4",
+    "motion": "assets/xchange/link-hover.gif",
     "media": "assets/xchange/link-hover.jpg"
   },
   {
