@@ -1,0 +1,115 @@
+{
+  "slug": "roots",
+  "title": "Roots",
+  "sections": [
+    {
+      "title": "Description",
+      "text": [
+        "Roots is GitHub for design. Designers push rendered frames from Figma, Paper or plain image files into repos, on branches, from the terminal, or let an agent do it. Then they browse the history, compare pushes side by side and follow other designers. A read-only demo is live at roots-cli.vercel.app."
+      ],
+      "images": [
+        {
+          "id": "roots-cover.jpg",
+          "w": 2000,
+          "h": 1422
+        }
+      ]
+    },
+    {
+      "title": "Overview",
+      "text": [
+        "The home is a feed, by day: what you and the people you follow pushed, with the notes left on your frames on top. Grey cards on white, one type size, the frames bring the colour."
+      ],
+      "images": [
+        {
+          "id": "roots-overview.jpg",
+          "w": 2000,
+          "h": 1250
+        }
+      ]
+    },
+    {
+      "title": "Notes",
+      "text": [
+        "A note names who wrote it, the frame it sits on and when, so feedback lands where the work is."
+      ],
+      "images": [
+        {
+          "id": "roots-notes.jpg",
+          "w": 1800,
+          "h": 540
+        }
+      ]
+    },
+    {
+      "title": "Pushes",
+      "text": [
+        "A push reads like a commit: the message, what changed, the branch, then the frames."
+      ],
+      "images": [
+        {
+          "id": "roots-push-card.jpg",
+          "w": 894,
+          "h": 660
+        },
+        {
+          "id": "roots-push-card-2.jpg",
+          "w": 894,
+          "h": 660
+        }
+      ]
+    },
+    {
+      "title": "Compare",
+      "text": [
+        "Every push opens on what changed since the last one: side by side, swipe or onion skin, frame by frame. Older and newer pushes are one click away, and a link copies straight to the push."
+      ],
+      "images": [
+        {
+          "id": "roots-compare.jpg",
+          "w": 2000,
+          "h": 1382
+        }
+      ]
+    },
+    {
+      "title": "Search",
+      "text": [
+        "One search for repos, branches and people, a ⌘K away. The page blurs behind it, and recent frames sit underneath so you can jump back to what you just looked at."
+      ],
+      "images": [
+        {
+          "id": "roots-search.jpg",
+          "w": 2000,
+          "h": 1422
+        }
+      ]
+    },
+    {
+      "title": "From the terminal",
+      "text": [
+        "The roots CLI is part of the product: install, sign in, link a folder, push. The repo page follows along as each step lands, and from then on only roots push is left."
+      ],
+      "images": [
+        {
+          "id": "roots-cli.jpg",
+          "w": 2000,
+          "h": 960
+        }
+      ]
+    },
+    {
+      "title": "Repos",
+      "text": [
+        "Your repos and the ones you follow, each with its stars, its branch and the frames of its last push."
+      ],
+      "images": [
+        {
+          "id": "roots-repos.jpg",
+          "w": 2000,
+          "h": 1250
+        }
+      ]
+    }
+  ]
+}

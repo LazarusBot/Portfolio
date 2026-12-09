@@ -133,5 +133,17 @@
         "Brand design, landing page"
       ]
     ]
+  },
+  "roots": {
+    "tags": [
+      [
+        "For",
+        "Designers, and their agents"
+      ],
+      [
+        "Scope",
+        "Product design, web app, CLI"
+      ]
+    ]
   }
 }

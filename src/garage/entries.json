@@ -140,6 +140,14 @@
     "href": "podz.html"
   },
   {
+    "date": "2026-12-08",
+    "tag": "In progress",
+    "slug": "roots",
+    "title": "Roots",
+    "text": "GitHub for design: push frames from Figma or Paper into repos and branches, from the terminal.",
+    "short": "GitHub for design"
+  },
+  {
     "date": "2026-11-07",
     "tag": "Shipped",
     "slug": "xchange",
