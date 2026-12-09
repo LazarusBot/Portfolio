@@ -145,7 +145,9 @@
     "slug": "roots",
     "title": "Roots",
     "text": "GitHub for design: push frames from Figma or Paper into repos and branches, from the terminal.",
-    "short": "GitHub for design"
+    "short": "GitHub for design",
+    "motion": "assets/img/roots-splash.mp4",
+    "media": "assets/img/roots-splash.jpg"
   },
   {
     "date": "2026-11-07",
