@@ -1745,32 +1745,3 @@ a.garage__title { text-decoration: none; }
 .live__cursor svg { flex: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .15)); }
 .live__cursor b { margin-top: 12px; padding: 2px 6px; border-radius: 4px; background: #000; color: #fff; font-size: 11px; line-height: 14px; font-weight: 500; }
 @media (max-width: 640px) { .live.is-live .live__off { opacity: 0; } }
-
-/* ---------- Porte du Garage (accueil, première visite) ---------- */
-/* Une porte sectionnelle gris clair : six panneaux à rainure (un filet clair, un filet sombre), une poignée, un joint en bas.
-   site.js la soulève avec un ressort ; --door va de 0 (fermée) à 1 (ouverte) et la page s'éclaire dessous */
-.door { display: none; }
-.door-on body { overflow: hidden; }
-.door-on .door { position: fixed; inset: 0; z-index: 1000; display: block; background: #f3f3f3; cursor: grab; touch-action: none;
-                 will-change: transform; -webkit-tap-highlight-color: transparent; outline: none; }
-.door-on .door:active { cursor: grabbing; }
-.door::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 48px; pointer-events: none;   /* l'ombre que la porte porte sur la page */
-               background: linear-gradient(rgba(0, 0, 0, .07), transparent); opacity: calc(1 - var(--door, 0)); }
-.door__panels { position: absolute; inset: 0 0 6px; display: flex; flex-direction: column; }
-.door__panels i { flex: 1; border-top: 1px solid #fff; border-bottom: 1px solid #e3e3e3;
-                  background: linear-gradient(#f5f5f5, #f1f1f1); }
-.door__panels::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: #e6e6e6; }   /* le joint */
-.door__sign { position: absolute; left: 0; right: 0; top: calc((100% - 6px) * 2.5 / 6);   /* au milieu du troisième panneau */
-              translate: 0 -50%; display: grid; justify-items: center; gap: 6px;
-              font-size: 15px; letter-spacing: -.01em; opacity: calc(1 - var(--door, 0) * 2.5); }
-.door__sign b { font-weight: 500; color: #000; }
-.door__hint { color: var(--soft); }
-.door__handle { position: absolute; left: 50%; bottom: calc(100% / 6 / 2); translate: -50% 50%; width: 64px; height: 8px; border-radius: 4px;
-                background: #e2e2e2; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .08), 0 1px 0 #fff; }
-.door-lintel { display: none; }
-/* Le linteau : une traverse gris moyen fixe en haut de l'écran, avec son ombre, sous laquelle les panneaux disparaissent en montant */
-.door-on .door-lintel { position: fixed; z-index: 1001; left: 0; right: 0; top: 0; display: block; height: 22px; pointer-events: none;
-                        background: #e4e4e4; box-shadow: inset 0 -1px 0 #d6d6d6, 0 1px 0 rgba(255, 255, 255, .7), 0 10px 18px rgba(0, 0, 0, .08);
-                        opacity: calc(1 - var(--door, 0) * .6); }
-.door:focus-visible .door__handle { background: #cfcfcf; }
-.door-on .wrap { opacity: calc(.35 + .65 * var(--door, 0)); scale: calc(.985 + .015 * var(--door, 0)); transform-origin: 50% 0; }
