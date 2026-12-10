@@ -1241,7 +1241,7 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
 // Porte du Garage : à la première visite de la session, l'accueil est fermé par une porte de garage.
 // Un clic, un défilement, une touche ou un glissé vers le haut l'ouvre ; elle suit le doigt et retombe si on la lâche trop tôt.
 // Le glissé et la petite respiration passent par un ressort ; l'ouverture, elle, est celle d'un moteur : la porte s'affaisse
-// d'un rien quand il prend le poids, puis monte à vitesse régulière, environ deux secondes, avec un départ et une arrivée doux.
+// d'un rien quand il prend le poids, puis monte de plus en plus vite (les ressorts de compensation l'emportent), environ deux secondes.
 (() => {
   const door = document.querySelector('.door');
   const root = document.documentElement;
@@ -1278,7 +1278,7 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
     cancelAnimationFrame(raf); raf = 0;
     const dip = kick < .3 && p < .05 ? -6 / H() : null;
     const from = p, v0 = Math.max(kick, 0), END = 1.02;
-    const D = Math.max(.9, 2.1 * (END - from));                      // secondes : toute la hauteur en deux secondes
+    const D = Math.max(.8, 1.9 * (END - from));                      // secondes : toute la hauteur en deux secondes
     const DIP = dip === null ? 0 : .18, HOLD = dip === null ? 0 : .08;
     const herm = (t, a, b, ma, mb) => { const t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * a + (t3 - 2 * t2 + t) * ma + (-2 * t3 + 3 * t2) * b + (t3 - t2) * mb; };
     const easeOut = t => 1 - (1 - t) ** 3;
@@ -1291,7 +1291,7 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
       else {
         if (!played) { played = true; sound.play('pop', { rate: .58, vol: .45 }); }
         const start = dip === null ? from : dip, u = Math.min(1, (t - DIP - HOLD) / D);
-        p = herm(u, start, END, v0 * D, 0);
+        p = herm(u, start, END, v0 * D, 2.6 * (END - start));   // arrive lancée : la vitesse croît jusqu'à la sortie
         if (u >= 1) return done();
       }
       render();
