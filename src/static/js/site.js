@@ -1237,3 +1237,80 @@ document.querySelectorAll('[data-ds]').forEach(ds => {
   }).observe(area);
   addEventListener('resize', start);
 })();
+
+// Porte du Garage : à la première visite de la session, l'accueil est fermé par une porte de garage.
+// Un clic, un défilement, une touche ou un glissé vers le haut l'ouvre ; elle suit le doigt et retombe si on la lâche trop tôt.
+// Tout passe par un ressort (position et vitesse), pour que le glissé et l'ouverture ne fassent qu'un seul mouvement.
+(() => {
+  const door = document.querySelector('.door');
+  const root = document.documentElement;
+  if (!door || !root.classList.contains('door-on')) { door?.remove(); return; }
+  door.querySelector('.door__hint').textContent = matchMedia('(hover: none)').matches ? 'Swipe up to open' : 'Click or scroll to open';
+  let p = 0, v = 0, target = 0, raf = 0, last = 0, touched = false, opening = false;
+  const H = () => innerHeight;
+  const render = () => {
+    door.style.transform = `translate3d(0, ${(-p * 100).toFixed(3)}%, 0)`;
+    root.style.setProperty('--door', Math.max(0, Math.min(1, p)).toFixed(4));
+  };
+  const done = () => {
+    try { sessionStorage.setItem('door', '1'); } catch {}
+    root.classList.remove('door-on');
+    root.style.removeProperty('--door');
+    door.remove();
+  };
+  // Ressort à peine sous-amorti : départ doux, montée franche, arrivée sans rebond
+  const step = t => {
+    const dt = Math.min(.032, (t - (last || t)) / 1000 || .016); last = t;
+    const k = opening ? 40 : 220, c = 2 * Math.sqrt(k) * (opening ? .95 : .8);
+    v += (k * (target - p) - c * v) * dt; p += v * dt;
+    render();
+    if (opening && p >= 1.002) return done();
+    if (!opening && Math.abs(target - p) < .0004 && Math.abs(v) < .002) { p = target; render(); raf = 0; return; }
+    raf = requestAnimationFrame(step);
+  };
+  const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
+  const open = (kick = 0) => {
+    if (opening) return;
+    opening = touched = true; target = 1.06; v = Math.max(v, kick);   // vise un peu au-delà du haut : la porte sort franchement
+    sound.play('pop', { rate: .62, vol: .5 });
+    run();
+  };
+  // Le glissé : la porte suit le doigt ; vers le bas, elle résiste (elle est déjà fermée)
+  let y0 = null, p0 = 0, moved = 0, hist = [];
+  door.addEventListener('pointerdown', e => {
+    if (opening) return;
+    touched = true; y0 = e.clientY; p0 = p; moved = 0; hist = [[e.timeStamp, p]];
+    door.setPointerCapture(e.pointerId);
+    cancelAnimationFrame(raf); raf = 0; v = 0;
+  });
+  door.addEventListener('pointermove', e => {
+    if (y0 === null) return;
+    const d = (y0 - e.clientY) / H();
+    moved = Math.max(moved, Math.abs(y0 - e.clientY));
+    p = p0 + (d >= 0 ? d : d * .08);   // vers le bas : quelques pixels à peine
+    hist.push([e.timeStamp, p]); if (hist.length > 6) hist.shift();
+    render();
+  });
+  const release = e => {
+    if (y0 === null) return;
+    y0 = null;
+    const [t0, q0] = hist[0], dt = (e.timeStamp - t0) / 1000;
+    v = dt > 0 ? (p - q0) / dt : 0;   // vitesse en hauteurs de page par seconde
+    if (moved < 6 || p > .22 || v > .9) return open(Math.max(v, moved < 6 ? 0 : .8));
+    target = 0; run();
+  };
+  door.addEventListener('pointerup', release);
+  door.addEventListener('pointercancel', release);
+  addEventListener('wheel', e => { if (e.deltaY > 4) open(.6); }, { passive: true });
+  door.addEventListener('keydown', e => { if (['Enter', ' ', 'ArrowUp', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); open(); } });
+  door.focus({ preventScroll: true });
+  // Si personne n'y touche, la porte se soulève de quelques centimètres puis retombe : on voit la lumière dessous
+  const breathe = () => {
+    if (touched) return;
+    target = .035; run();
+    setTimeout(() => { if (!touched) { target = 0; run(); } }, 520);
+    setTimeout(breathe, 4200);
+  };
+  setTimeout(breathe, 1100);
+  render();
+})();

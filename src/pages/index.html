@@ -1,6 +1,14 @@
 <!-- meta {"title": "Maxence", "ogTitle": "Maxence Prioux — Product Designer", "chess": true} -->
 {{> head}}
 <body>
+  <!-- La porte du Garage : elle couvre la page à la première visite (une fois par session) ; on l'ouvre d'un clic, d'un défilement,
+       d'une touche ou en la tirant vers le haut (site.js). Sans JavaScript ou avec « réduire les animations », elle n'apparaît pas -->
+  <script>try{if(!sessionStorage.getItem('door')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('door-on')}catch(e){}</script>
+  <div class="door" role="button" tabindex="0" aria-label="Open the garage">
+    <div class="door__panels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="door__sign" aria-hidden="true"><b>Maxence's Garage</b><span class="door__hint"></span></div>
+    <span class="door__handle" aria-hidden="true"></span>
+  </div>
 {{> topbar}}
 {{> sidenav}}
   <div class="wrap wrap--col">
