@@ -1767,5 +1767,9 @@ a.garage__title { text-decoration: none; }
 .door__hint { color: var(--soft); }
 .door__handle { position: absolute; left: 50%; bottom: calc(100% / 6 / 2); translate: -50% 50%; width: 64px; height: 8px; border-radius: 4px;
                 background: #e2e2e2; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .08), 0 1px 0 #fff; }
+.door-lintel { display: none; }
+/* Le linteau : une ombre fixe en haut de l'écran, sous laquelle les panneaux disparaissent en montant */
+.door-on .door-lintel { position: fixed; z-index: 1001; left: 0; right: 0; top: 0; display: block; height: 16px; pointer-events: none;
+                        background: linear-gradient(rgba(0, 0, 0, .09), transparent); opacity: calc(1 - var(--door, 0) * .6); }
 .door:focus-visible .door__handle { background: #cfcfcf; }
 .door-on .wrap { opacity: calc(.35 + .65 * var(--door, 0)); scale: calc(.985 + .015 * var(--door, 0)); transform-origin: 50% 0; }
