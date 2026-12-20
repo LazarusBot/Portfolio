@@ -1,0 +1,107 @@
+/* Feedback : une conversation avec l'agent. Une colonne de 680 px, la même taille de texte partout,
+   les messages du visiteur à droite sur un fond gris clair, ceux de l'agent à gauche derrière un petit orbe flou,
+   le champ en bas, collé au bord de l'écran */
+.fb-page { display: flex; flex-direction: column; min-height: 100dvh; padding: 0 !important; background: #fff; }   /* style.css garde 64 px sous le body pour le menu ; ici, le champ touche le bas */
+.fb { --col: 680px; display: flex; flex-direction: column; flex: 1 0 auto;   /* remplit ce qui reste sous la barre de test locale, sans la pousser hors de l'écran */
+  padding: 0 20px; font-size: 15px; line-height: 1.6; color: var(--text); }
+.fb__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.fb__thread { flex: 1; width: 100%; max-width: var(--col); margin: 0 auto; padding: 56px 0 32px; list-style: none; display: flex; flex-direction: column; gap: 28px; }
+.fb__msg { display: flex; gap: 16px; animation: fb-in .4s var(--spring) both; }
+.fb__msg--user { justify-content: flex-end; }
+.fb__msg--folded { display: none; }
+.fb__more { display: flex; justify-content: center; }   /* les échanges repliés : la pastille grise des suggestions */
+.fb__msg--user p { max-width: 80%; margin: 0; padding: 9px 16px; border-radius: 20px; background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fb__msg--agent .fb__text { flex: 1; min-width: 0; padding-top: 1px; }
+.fb__text p { margin: 0 0 12px; }
+.fb__text p:last-child { margin-bottom: 0; }
+/* Le mot qui arrive apparaît en fondu, net en 300 ms */
+.fb__w { animation: fb-word .3s ease-out both; }
+.fb__msg--error .fb__text { color: var(--soft); }
+
+/* L'orbe de l'agent : un seul, posé à côté de la dernière réponse (feedback.js le déplace et fait tourner ses nappes).
+   Du métal brossé : deux reflets coniques gris qui tournent en sens contraires, un grain fin qui scintille par-dessus,
+   un éclat de lumière fixe en haut à gauche ; la place qu'il occupe dans chaque réponse est .fb__slot */
+.fb { position: relative; }
+.fb__slot { flex: none; width: 32px; height: 32px; }
+.fb__msg--agent .fb__text { padding-top: 4px; }
+.fb__orb { position: absolute; z-index: 2; left: 0; top: 0; width: 32px; height: 32px; pointer-events: none; border-radius: 50%;
+  box-shadow: 0 6px 12px -5px rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .12); }   /* l'ombre ici : le clip-path du cœur la couperait */
+/* Le fondu blanc : il commence 2 px à l'intérieur de l'orbe, devient à demi blanc à son bord (assez pour adoucir le contour, pas pour délaver le métal ni effacer l'ombre), puis s'efface au dehors ; il adoucit le bord
+   de l'orbe et efface doucement ce qu'il survole */
+.fb__orb::after { content: ''; position: absolute; inset: -24px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0) 14px, rgba(255, 255, 255, .55) 16px, rgba(255, 255, 255, .3) 22px, rgba(255, 255, 255, 0) 36px); }
+.fb__orb-core { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; isolation: isolate; clip-path: circle(50%); -webkit-mask-image: -webkit-radial-gradient(white, black);   /* Safari ne coupe pas les nappes floutées au seul border-radius : clip-path (que feedback.js fait suivre au contour) et le masque l'y obligent */ background: #b9b9b9; }
+.fb__orb i { position: absolute; inset: -20%; }
+/* Le métal : des taches de lumière et d'ombre rondes, de tailles et de formes inégales, comme du métal liquide ; leurs dégradés suffisent à les adoucir, sans flou (flou, l'orbe paraît trouble) */
+.fb__orb i:nth-child(1) { background:
+    radial-gradient(ellipse 34% 26% at 28% 30%, #fff, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(ellipse 22% 30% at 72% 26%, #e9e9e9, rgba(233, 233, 233, 0) 100%),
+    radial-gradient(ellipse 30% 22% at 64% 70%, #353535, rgba(53, 53, 53, 0) 100%),
+    radial-gradient(ellipse 18% 24% at 30% 74%, #f2f2f2, rgba(242, 242, 242, 0) 100%),
+    radial-gradient(ellipse 26% 18% at 48% 50%, #5a5a5a, rgba(90, 90, 90, 0) 100%),
+    #9d9d9d;
+  }
+.fb__orb i:nth-child(2) { background:
+    radial-gradient(ellipse 20% 14% at 66% 44%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(ellipse 14% 22% at 36% 56%, rgba(0, 0, 0, .4), rgba(0, 0, 0, 0) 100%),
+    radial-gradient(ellipse 24% 16% at 54% 82%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(ellipse 16% 12% at 22% 40%, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 100%);
+  mix-blend-mode: overlay; }
+.fb__orb i:nth-child(3) { mix-blend-mode: overlay; opacity: .18; }   /* le grain, dessiné par feedback.js à la densité de l'écran */
+.fb__orb b { position: absolute; inset: 0; border-radius: inherit;   /* suit le contour qui ondule (feedback.js) */
+  /* La lumière bouge au hasard (feedback.js) : l'éclat principal erre en haut à gauche en changeant de forme, un second reflet, d'une forme tirée au sort, s'allume par moments ailleurs */
+  --hx: 30%; --hy: 24%; --hw: 26%; --hh: 20%; --ha: .95; --gx: 70%; --gy: 74%; --gw: 14%; --gh: 10%; --ga: 0;
+  background: radial-gradient(ellipse var(--hw) var(--hh) at var(--hx) var(--hy), rgba(255, 255, 255, var(--ha)), rgba(255, 255, 255, 0)),
+              radial-gradient(ellipse var(--gw) var(--gh) at var(--gx) var(--gy), rgba(255, 255, 255, var(--ga)), rgba(255, 255, 255, 0)),
+              radial-gradient(circle at 50% 50%, transparent 55%, rgba(0, 0, 0, .28) 100%);
+}
+
+/* Le champ : une pilule blanche bordée, le bouton noir rond à droite (flèche pour envoyer, carré pour arrêter) */
+.fb__dock { position: sticky; z-index: 3; bottom: 0;   /* au-dessus de l'orbe (z 2) : en remontant, l'orbe passe sous le champ, comme les messages */
+  width: 100%; max-width: var(--col); margin: 0 auto; padding: 12px 0 calc(16px + env(safe-area-inset-bottom)); border-image: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 24px) fill 0 / 0 / 0 100vw; }   /* le fondu blanc court sur toute la largeur : limité à la colonne, l'ombre de l'orbe dépassait sur le côté en un rectangle */
+/* Le champ : net (un filet d'un pixel, sans ombre) et rond comme les autres commandes du site (pastilles, dock, « Menu ») */
+.fb__row { display: flex; align-items: flex-end; gap: 8px; }
+.fb__field { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 8px; padding: 5px 5px 5px 18px; border-radius: 25px;   /* la moitié de 50 px : une pastille sur une ligne, des coins réguliers quand le texte en prend plusieurs */ background: rgba(239, 239, 239, .85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s; }   /* le gris des boutons du site (« Menu », le son) */
+.fb__input { flex: 1; min-width: 0; max-height: 160px; padding: 8px 0; border: 0; outline: 0; resize: none; background: none; font: inherit; color: inherit; line-height: 24px; }
+.fb__input::placeholder { color: var(--soft); }
+.fb__send { flex: none; position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #000; color: #fff; cursor: pointer; transition: opacity .2s, transform .15s; }
+.fb__send:active { transform: scale(.94); }
+.fb__send:disabled { opacity: .18; cursor: default; }
+.fb__send:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.fb__send-stop { position: absolute; width: 10px; height: 10px; border-radius: 2px; background: #fff; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
+.fb__send-arrow { transition: opacity .15s, transform .15s; }
+.fb.is-busy .fb__send-arrow { opacity: 0; transform: scale(.6); }
+.fb.is-busy .fb__send-stop { opacity: 1; transform: none; }
+
+/* Le retour au Garage, à gauche du champ : seulement sur téléphone et tablette, où il remplace la pastille « Menu » */
+.fb__back { display: none; flex: none; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: rgba(239, 239, 239, .85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #000; }
+.fb__back { transition: scale .3s cubic-bezier(.34, 1.56, .64, 1); }
+.fb__back:active { scale: .94; }   /* comme « Menu » */
+.fb__back:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+@media (max-width: 1099px) {
+  .fb__back { display: grid; }
+  .fb-page .dock, .fb-page .side__menu, .fb-page .sound-toggle { display: none !important; }
+}
+
+/* Les suggestions, sous le champ : des pastilles grises qu'un clic envoie */
+.fb__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 4px 0; }
+.fb__chips:empty { display: none; }
+.fb__chip { padding: 5px 12px; border: 0; border-radius: 99px; background: var(--pill); font: inherit; font-size: 14px; line-height: 20px; color: var(--muted); cursor: pointer; animation: fb-in .4s var(--spring) both; transition: background .15s, color .15s; }
+.fb__chip:hover { background: #e9e9e9; color: #000; }
+.fb__chip:nth-child(2) { animation-delay: .05s; }
+.fb__chip:nth-child(3) { animation-delay: .1s; }
+
+@keyframes fb-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes fb-word { from { opacity: 0; filter: blur(3px); } }
+
+@media (max-width: 640px) {
+  .fb { padding: 0 16px; }
+  .fb__thread { padding-top: 32px; gap: 24px; }
+  .fb__msg { gap: 12px; }
+  .fb__msg--user p { max-width: 88%; }
+  .fb__input { font-size: 16px; }   /* 16 px : Safari iOS ne zoome pas sur le champ */
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb__msg, .fb__w, .fb__chip { animation: none; }
+}

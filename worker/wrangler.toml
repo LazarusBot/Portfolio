@@ -1,0 +1,15 @@
+# Le Worker de la page Feedback (voir README.md)
+name = "maxence-feedback"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Les pages qui ont le droit d'écrire à l'agent (séparées par des virgules) ; la seconde sert aux tests en local
+ALLOWED_ORIGINS = "https://maxence.fyi,http://localhost:8424"
+
+# Les conversations et les compteurs de limite : créer l'espace avec `npx wrangler kv namespace create FEEDBACK`,
+# puis coller ici l'id qu'il affiche
+[[kv_namespaces]]
+binding = "FEEDBACK"
+id = "REMPLACER_PAR_L_ID_DU_KV"

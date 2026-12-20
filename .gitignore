@@ -7,3 +7,7 @@ dist/
 .claude/*
 !.claude/agents/
 __pycache__/
+
+# Le Worker de la page Feedback : ses dépendances et ses fichiers locaux
+worker/node_modules/
+worker/.wrangler/

@@ -1,0 +1,30 @@
+<!-- meta {"title": "Maxence — Feedback", "ogTitle": "Tell Maxence what you think of his portfolio"} -->
+{{> head}}
+<body class="fb-page">
+{{> topbar}}
+{{> sidenav}}
+  <!-- Feedback : une conversation avec un agent qui recueille l'avis d'un recruteur sur le portfolio (js/feedback.js).
+       data-endpoint : l'adresse du Worker (worker/README.md). Vide, la page répond avec des réponses écrites d'avance, pour tester en local -->
+  <link rel="stylesheet" href="css/feedback.css">
+  <main class="fb" data-endpoint="">
+    <h1 class="fb__sr">Feedback on Maxence's portfolio</h1>
+    <ol class="fb__thread" aria-live="polite"></ol>
+    <form class="fb__dock">
+      <div class="fb__row">
+      <a class="fb__back" href="index.html" aria-label="Back to the Garage"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="fb__field">
+        <label class="fb__sr" for="fb-input">Your message</label>
+        <textarea id="fb-input" class="fb__input" rows="1" maxlength="2000" placeholder="Share what you think…" autocomplete="off"></textarea>
+        <button class="fb__send" type="submit" aria-label="Send">
+          <svg class="fb__send-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="fb__send-stop" aria-hidden="true"></span>
+        </button>
+      </div>
+      </div>
+      <div class="fb__chips"></div>
+    </form>
+  </main>
+{{> scripts}}
+  <script src="js/feedback.js"></script>
+</body>
+</html>

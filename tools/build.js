@@ -21,7 +21,7 @@ const read = f => fs.readFileSync(f, 'utf8');
 // Version des fichiers CSS/JS calculée sur leur contenu : un navigateur ne peut pas
 // garder un ancien site.js en cache après une mise à jour
 const hash = f => require('crypto').createHash('md5').update(read(path.join(SRC, 'static', f))).digest('hex').slice(0, 8);
-const ASSETS = ['css/style.css', 'js/site.js', 'js/micro.js', 'js/parts.js'];
+const ASSETS = ['css/style.css', 'css/feedback.css', 'js/site.js', 'js/micro.js', 'js/parts.js', 'js/feedback.js'];
 const versioned = html => ASSETS.reduce((h, f) => h.split(`"${f}"`).join(`"${f}?v=${hash(f)}"`), html);
 
 // En production : retire les pastilles de problèmes et les blocs marqués data-test-only
@@ -310,6 +310,7 @@ function sidenav(current) {
       <ul class="side__tree">
       <li><a href="index.html"${cur('index.html')}>Garage</a></li>
       <li><a href="about.html"${cur('about.html')}>About</a></li>
+      <li><a href="feedback.html"${cur('feedback.html')}>Feedback</a></li>
       </ul>
     </div>
   </nav>
